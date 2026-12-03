@@ -1,0 +1,12 @@
+{
+  "name": "kiwariui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npx serve site"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}
