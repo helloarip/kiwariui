@@ -3,7 +3,7 @@ import fs from 'fs';
 import { pages, groups } from './src/content.js';
 
 // 1. Props from index.d.ts
-const dts = fs.readFileSync('/home/claude/ds23/project/components/index.d.ts', 'utf8');
+const dts = fs.readFileSync('ds/index.d.ts', 'utf8');
 const ifaces = {};
 const re = /(?:export\s+)?interface\s+(\w+)(?:\s+extends\s+(\w+))?\s*\{(\n[\s\S]*?\n\}|[^\n]*\})/g;
 let m;
@@ -56,8 +56,9 @@ fs.writeFileSync('site/data.js', `(function(){ const h = React.createElement, Fr
 // 3. Shell icons
 const icons = {};
 for (const k of ['sun', 'moon', 'list', 'copy', 'check', 'arrow-left', 'arrow-right', 'magnifying-glass', 'x', 'book-open', 'code', 'eye']) {
-  const f = `/home/claude/render/node_modules/@phosphor-icons/core/assets/bold/${k}-bold.svg`;
-  if (fs.existsSync(f)) icons[k] = fs.readFileSync(f, 'utf8').replace(/<svg[^>]*>/, '').replace('</svg>', '');
+  const f = `node_modules/@phosphor-icons/core/assets/bold/${k}-bold.svg`;
+  if (!fs.existsSync(f)) { console.error('Missing icon', f, '- run npm install'); process.exit(1); }
+  icons[k] = fs.readFileSync(f, 'utf8').replace(/<svg[^>]*>/, '').replace('</svg>', '');
 }
 fs.writeFileSync('site/icons.js', `window.SHELL_ICONS = ${JSON.stringify(icons)};\n`);
 console.log('pages', pages.length, 'examples', n, 'ifaces', Object.keys(ifaces).length, 'icons', Object.keys(icons).length);

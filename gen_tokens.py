@@ -1,5 +1,5 @@
 import json,re
-t=json.load(open('/home/claude/ds23/project/tokens.json'))
+t=json.load(open('ds/tokens.json'))
 prims={};light=[];dark=[]
 for tok in t['color']['tokens']:
     v=tok['value']

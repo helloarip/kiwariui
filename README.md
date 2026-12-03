@@ -8,13 +8,14 @@ Documentation site for the Simple Design System base components, from Input to S
 - `src/content.js` holds the page content. Each example is written once as JSX and used for both the live preview and the Code tab.
 - `src/app.jsx` is the docs shell: sidebar, ⌘K search, theme toggle, "On this page".
 - `build.mjs` compiles `src/` into `site/data.js`, `site/app.js` and `site/icons.js`.
-- `gen_tokens.py` writes `site/tokens.css` (light and dark) from the design system's `tokens.json`.
+- `gen_tokens.py` writes `site/tokens.css` (light and dark) from `ds/tokens.json`.
+- `ds/` holds the design system sources the build reads: `index.d.ts` (props tables) and `tokens.json`. Replace them, and `site/bundle.js` / `site/bundle.css`, when the design system changes.
 
 ## Build
 
 ```sh
-npm install
-npm run build
+npm install        # esbuild and @phosphor-icons/core
+npm run tokens     # site/tokens.css from ds/tokens.json (needs Python 3)
+npm run build      # site/data.js, site/app.js, site/icons.js
+npm run dev        # serve site/ locally
 ```
-
-`build.mjs` reads `index.d.ts` and the Phosphor icons from absolute paths in the build environment; point those at your copies before building elsewhere.
