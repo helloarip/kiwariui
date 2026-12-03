@@ -19,3 +19,7 @@ npm run tokens     # site/tokens.css from ds/tokens.json (needs Python 3)
 npm run build      # site/data.js, site/app.js, site/icons.js
 npm run dev        # serve site/ locally
 ```
+
+## Deploy on Vercel
+
+`vercel.json` serves `site/` as a static site with no build step, because the built files are committed. Import the repo in Vercel (Add New → Project → kiwariui) and keep the detected settings; every push to `main` redeploys.
